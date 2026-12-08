@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #050507;
+  scrollbar-color: #1b1e27 #050507;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: #050507;
+  color: #e6e8ec;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(34, 211, 238, 0.28); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+section[id] { scroll-margin-top: 0; }
+#about { scroll-margin-top: 0; }
+
+/* Frosted obsidian: near-black, never white glass */
+.obsidian {
+  background: rgba(10, 11, 16, 0.7);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease-out;
+}
+.obsidian:hover,
+.obsidian:focus-within {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: inset 0 0 28px -10px rgba(34, 211, 238, 0.35), 0 0 40px -22px rgba(34, 211, 238, 0.6);
+}
+
+/* Tilt cards: cursor-follow spotlight + parallax layers */
+.tilt { --mx: 50%; --my: 50%; --px: 0; --py: 0; will-change: transform; }
+.tilt-spot {
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.12), transparent 60%);
+}
+.parallax-layer {
+  transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -12px), 0);
+  transition: transform 0.2s ease-out;
+}
+
+/* Philosophy card micro-interactions */
+.philo .needle { transform-origin: 60px 70px; transform: rotate(-55deg); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.philo:hover .needle { transform: rotate(45deg); }
+.philo .grow-dot { opacity: 0.25; transition: opacity 0.6s ease; }
+.philo:hover .grow-dot { opacity: 1; }
+.philo .simple-circle { fill: transparent; transition: fill 0.6s ease; }
+.philo:hover .simple-circle { fill: rgba(34, 211, 238, 0.14); }
+.spin-slow { animation: spin 40s linear infinite; }
+
+/* Beyond the code — softer, warmer-feeling, more air */
+.beyond { background: linear-gradient(180deg, #050507 0%, #0b0c11 40%, #050507 100%); }
+
+/* Animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes scrollLine {
+  0% { transform: translateY(-120%); }
+  100% { transform: translateY(300%); }
+}
+.scroll-line { animation: scrollLine 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+}
+.pulse-dot { animation: pulseDot 2.2s ease-out infinite; }
+
+@keyframes flow { to { stroke-dashoffset: -16; } }
+.flow-dash { animation: flow 1.4s linear infinite; }
+
+@keyframes trail {
+  0% { transform: translateX(-60vw) rotate(-8deg); }
+  100% { transform: translateX(110vw) rotate(-8deg); }
+}
+.light-trail {
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.9), transparent);
+  animation: trail 14s linear infinite;
+}
+
+/* Reduced motion: content fully visible and static */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .tilt { transform: none !important; }
+  .parallax-layer { transform: none !important; }
+  .light-trail { transform: rotate(-8deg) translateX(10vw); }
+}
